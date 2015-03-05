@@ -1,5 +1,6 @@
-* 实验环璄：网易云课堂 实验楼64位Linux虚拟机
-. main.c 文件：
+* 实验环璄：网易云课堂 实验楼64位Linux虚拟机*
+
+*main.c 文件：*
 ----
 #include <stdio.h>
 int g(int x)
@@ -17,8 +18,8 @@ int main(void)
   return f(8) + 1;
 }
 ----
-
-
+. 使用命令：+gcc –S –o main.s main.c -m32+
+生成如下的汇编代码，去掉多余部分后
 ----
 _g:                                     ## @g
 	pushl	%ebp
@@ -56,4 +57,24 @@ _main:                                  ## @main
 	addl	$24, %esp
 	popl	%ebp
 	retl
+----
+*常用指令解释:*
+
+ *CALL指令:*
+用来调用一个函数或过程，此时，下一条指令地址会被压入堆栈，以备返回时能恢复执行下条指令。
+
+ *RET指令:*
+用来从一个函数或过程返回，之前CALL保存的下条指令地址会从栈内弹出到EIP寄存器中，程序转到CALL之前下条指令处执行
+
+ *ENTER指令:*
+建立当前函数的栈框架，即相当于以下两条指令：
+----
+        pushl   %ebp
+        movl    %esp,%ebp
+----
+ *LEAVE指令:*
+释放当前函数或者过程的栈框架，即相当于以下两条指令：
+----
+        movl ebp esp
+        popl ebp
 ----
